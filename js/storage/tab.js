@@ -14,9 +14,6 @@ const proxyMethods = [
 	"deny",
 	"denyList",
 	"removeDeny",
-	// Приложения
-	"Apps.get",
-	"Apps.storePositions",
 	// Циферблаты
 	"countDials",
 	"searchDials",

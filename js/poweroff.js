@@ -5,9 +5,7 @@ function PowerOffModule(fvdSpeedDial) {
 	this.fvdSpeedDial = fvdSpeedDial;
 
 	const PASSPHRASE = '*j12398sdfh4123iud9123';
-	let SERVER_URL = 'https://qa.fvdspeeddial.com/sdserver/poweroff.php';
-		SERVER_URL = 'https://fvdspeeddial.com/sdserver/poweroff.php';
-	
+
 	function cryptString(string) {
 		return Aes.Ctr.encrypt(string, PASSPHRASE, 256);
 	}
@@ -61,24 +59,9 @@ function PowerOffModule(fvdSpeedDial) {
 		return password === getPassword();
 	};
 
+	// Сервер восстановления пароля (fvdspeeddial.com) больше не используется.
 	this.restorePassword = function (callback) {
-		const { Prefs } = fvdSpeedDial;
-		const url = `${SERVER_URL}?a=restore&email=${encodeURIComponent(
-			getEmail()
-		)}&epassword=${encodeURIComponent(Prefs.get('poweroff.password'))}`;
-
-		fetch(url)
-			.then(req => {
-				try {
-					callback(req);
-				} catch (ex) {
-					console.warn(ex);
-					callback({ error: true });
-				}
-			})
-			.catch(() => {
-				callback({ error: true });
-			});
+		callback({ error: true });
 	};
 }
 

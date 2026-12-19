@@ -29,8 +29,6 @@ import BackgroundModule from '../newtab/background.js';
 import DialogsModule from '../dialogs.js';
 import OptionsModule from "./options.js";
 import PowerOffModule from '../poweroff.js';
-import AppsModule from "../newtab/apps.js";
-import StorageAppsModule from '../storage/apps.js';
 import ThumbMakerModule from '../thumbmaker/tab.js';
 import ToolTip from '../tooltip.js';
 import Broadcaster from '../_external/broadcaster.js';
@@ -60,8 +58,6 @@ class SettingModule {
             fvdSpeedDial.CSS = new CSSModule(fvdSpeedDial);
             fvdSpeedDial.Background = new BackgroundModule(fvdSpeedDial);
             fvdSpeedDial.Dialogs = new DialogsModule(fvdSpeedDial);
-            fvdSpeedDial.Apps = new AppsModule(fvdSpeedDial);
-            fvdSpeedDial.StorageApps = new StorageAppsModule(fvdSpeedDial);
             fvdSpeedDial.ThumbMaker = new ThumbMakerModule(fvdSpeedDial);
             this.start();
             this.initEvent();

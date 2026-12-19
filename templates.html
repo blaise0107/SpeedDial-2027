@@ -184,33 +184,10 @@
 
       <div class="field" hidden="true">
         <label>
-          <input type="checkbox" id="addGroup_sync" onclick="fvdSpeedDial.Dialogs.AddGroup.clickSync()" checked />
+          <input type="checkbox" id="addGroup_sync" checked />
           <span msg="bg_dialog_addgroup_sync"></span>
         </label>
       </div>
-    </div>
-
-    <div id="prototype_dialogInstallSync">
-
-      <div class="dialogInstallFVDSync">
-
-        <div class="desc" msg="options_sync_need_install_desc"></div>
-
-        <ul>
-          <li msg="options_sync_need_install_ability_1"></li>
-          <li msg="options_sync_need_install_ability_2"></li>
-          <li msg="options_sync_need_install_ability_3"></li>
-          <li msg="options_sync_need_install_ability_4"></li>
-          <li msg="options_sync_need_install_ability_5_1"></li>
-          <li msg="options_sync_need_install_ability_5"></li>
-        </ul>
-
-        <div class="syncButtonContainer">
-          <a target="_blank" href="https://chrome.google.com/webstore/detail/eversync-sync-bookmarks-b/iohcojnlgnfbmjfjfkbhahhmppcggdog" class="fvdButton main" msg="options_sync_link"></a>
-        </div>
-
-      </div>
-
     </div>
 
     <div id="prototype_dialogPickUserPics">
@@ -446,10 +423,11 @@
           <textarea id="importExportTextArea"></textarea>
         </div>
 
-        <div id="exportDialogEverSyncMessage">
-          <span msg="bg_dialog_import_export_eversync_1"></span><br>
-          <span msg="bg_dialog_import_export_eversync_2"> </span><br>
-          <a href="https://chrome.google.com/webstore/detail/eversync-sync-bookmarks-b/iohcojnlgnfbmjfjfkbhahhmppcggdog" msg="bg_dialog_import_export_eversync_clickhere" target="_blank"></a><br>
+        <div class="field" id="importExportPreviewsBlock">
+          <label>
+            <input type="checkbox" id="importExportIncludePreviews">
+            <span msg="dlg_export_include_previews"></span>
+          </label>
         </div>
 
         <div id="importingProcessData">
@@ -502,8 +480,3 @@
 
     <!-- END Prototype for tooltip -->
 
-    <!-- Prototype for remoteAD -->
-
-    <div id="prototype_remoteADContainer" class="remoteADContainer popupOptions">
-      <iframe></iframe>
-    </div>

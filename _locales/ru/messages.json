@@ -55,6 +55,9 @@
 	"newtab_introduction_slide_configure_checkbox_recently_closed": {
 		"message": "Показывать недавно закрытые вкладки"
 	},
+	"newtab_introduction_slide_configure_checkbox_show_recommended": {
+		"message": "Показывать рекомендуемые вкладки"
+	},
 	"newtab_introduction_last_step": {
 		"message": "Последний шаг"
 	},
@@ -177,15 +180,6 @@
 	},
 	"newtab_do_not_display_migrate": {
 		"message": "Не показывать больше"
-	},
-	"newtab_rate_fvd_speed_dial": {
-		"message": "FVD Speed Dial"
-	},
-	"newtab_rate_text": {
-		"message": "Понравился аддон? Напишите об этом!"
-	},
-	"newtab_rate_appreciate": {
-		"message": "Спасибо!"
 	},
 	"newtab_expand_all": {
 		"message": "Раскрыть Все"
@@ -379,15 +373,6 @@
 	"newtab_widgets_panel_not_found": {
 		"message": "Нажмите кнопку +, чтобы добавить виджеты!"
 	},
-	"newtab_themes_message_head": {
-		"message": "Доступны специальные темы!"
-	},
-	"newtab_themes_message_text": {
-		"message": "Установите темы для FVD Speed Dial"
-	},
-	"newtab_themes_message_install": {
-		"message": "Загрузить темы!"
-	},
 	"newtab_quicksitemap_text": {
 		"message": "Улучшите навигацию по сайтам!"
 	},
@@ -424,18 +409,6 @@
 	"bg_default_dial_twitter": {
 		"message": "Twitter"
 	},
-	"bg_default_dial_fvdsyncchrome": {
-		"message": "EverSync"
-	},
-	"bg_default_dial_fvdsdff": {
-		"message": "FVD SpeedDial для FireFox"
-	},
-	"bg_write_review_dial_chromedownloader": {
-		"message": "FVD Video Downloader"
-	},
-	"bg_default_dial_betterchrome": {
-		"message": "BetterChrome"
-	},
 	"bg_default_dial_amazon": {
 		"message": "Amazon"
 	},
@@ -447,15 +420,6 @@
 	},
 	"bg_dialog_loading": {
 		"message": "Загружается..."
-	},
-	"bg_dialog_import_export_eversync_1": {
-		"message": "Данный тип бэкапа не сохранит ваши картинки<br>(созданные вручную)!!!"
-	},
-	"bg_dialog_import_export_eversync_2": {
-		"message": "Если вам нужен полный бэкап, используйте наше расширение:"
-	},
-	"bg_dialog_import_export_eversync_clickhere": {
-		"message": "Нажмите, чтобы установить..."
 	},
 	"bg_dialog_adddial_title": {
 		"message": "Имя"
@@ -591,9 +555,6 @@
 	},
 	"options_title": {
 		"message": "Настройки"
-	},
-	"options_enable_surfcanyon": {
-		"message": "Включить поисковые предложения"
 	},
 	"options_display_superfish": {
 		"message": "Superfish Подсазки"
@@ -849,60 +810,6 @@
 	},
 	"options_show_in_context_menu": {
 		"message": "Показывать в контекстном меню"
-	},
-	"options_donate_message": {
-		"message": "Thank you for your interest in donating! Your donation will help ensure that we can continue to make great software, and keep as much of it free as possible. HowвЂ™s it free if weвЂ™re asking you to donate? ThatвЂ™s the great partвЂ”if you canвЂ™t afford it or youвЂ™re not sure itвЂ™s worth it, youвЂ™re welcome to keep using our software free of charge. \n\nBuilding, improving and extending our FVD Speed dial Addon do cost a lot of money.\n\nWe truly hope that satisfied users or users who like our initiative are willing to donate some money (of they can afford it) enabling us to reach as many people as possible in the entire world.\n\nReceived donations will NOT be used to pay salaries or any indirect costs that is not directly related to keeping the service on the Internet."
-	},
-	"options_sync_need_install": {
-		"message": "Необходимо установить аддон EverSync"
-	},
-	"options_sync_need_install_desc": {
-		"message": "Для того, чтобы использовать синхронизацию вам нужно установить аддон EverSync:"
-	},
-	"options_sync_need_install_fvd_speeddial": {
-		"message": "FVD SpeedDial:"
-	},
-	"options_sync_need_install_fvd_sync": {
-		"message": "EverSync:"
-	},
-	"options_sync_need_install_ability_6": {
-		"message": "Синхронизация закладок для Chrome, Firefox, Opera и мобильных устройств"
-	},
-	"options_sync_need_install_ability_7": {
-		"message": "Синхронизация ваших папок"
-	},
-	"options_sync_need_install_everhelper": {
-		"message": "EverHelper панель пользователя:"
-	},
-	"options_sync_need_install_ability_8": {
-		"message": "Копирование Закладок в Fvd SpeedDial и из FVD Speed Dial в Закладки"
-	},
-	"options_sync_need_install_ability_9": {
-		"message": "Корзина / Лучшие / Приватные / Архив / Расширенный поиск и другие возможности"
-	},
-	"options_sync_need_install_ability_10": {
-		"message": "Управление Закладками и Дилами"
-	},
-	"options_sync_need_install_ability_11": {
-		"message": "Автоматический бэкап и восстановление данных."
-	},
-	"options_sync_need_install_ability_1": {
-		"message": "Синхронизовать ваши дилы"
-	},
-	"options_sync_need_install_ability_2": {
-		"message": "Синхронизовать ваши группы"
-	},
-	"options_sync_need_install_ability_4": {
-		"message": "Синхронизовать между браузерами Firefox, Chrome, Opera а также разными компьютерами"
-	},
-	"options_sync_need_install_ability_5": {
-		"message": "Больше возможностей (Синхронизация букмарков, истории, заметок)"
-	},
-	"options_sync_need_install_ability_5_1": {
-		"message": "Бэкап настроек и кастомизаций."
-	},
-	"options_sync_link": {
-		"message": "Установить из Chrome WebStore"
 	},
 	"options_sync_warning_line_1": {
 		"message": "Данный аддон требует разрешение на \"Доступ ко всем данным на компьютере\""
@@ -1198,6 +1105,15 @@
 	"dlg_button_copy_to_clipboard": {
 		"message": "Сохранить в Буфер Обмена"
 	},
+	"dlg_button_save_to_file": {
+		"message": "Сохранить в файл"
+	},
+	"dlg_export_include_previews": {
+		"message": "Добавить превью в файл (файл станет больше)"
+	},
+	"dlg_button_load_from_file": {
+		"message": "Загрузить из файла"
+	},
 	"dlg_button_import": {
 		"message": "Импорт"
 	},
@@ -1453,12 +1369,6 @@
 	"cm_mostvisited_cell_block": {
 		"message": "Блокировать"
 	},
-	"cm_apps_open": {
-		"message": "Открыть"
-	},
-	"cm_apps_remove": {
-		"message": "Удалить"
-	},
 	"cm_main_title": {
 		"message": "FVD Speed Dial"
 	},
@@ -1513,9 +1423,6 @@
 	"bg_dialog_setautoupdate_autoupdate_every": {
 		"message": "Обновлять дилы каждые"
 	},
-	"options_sync_need_install_ability_3": {
-		"message": "Sync your Custom Images."
-	},
 	"dlg_alert_sync_on_another_driver_title": {
 		"message": "Синхронизация в процессе"
 	},
@@ -1551,15 +1458,6 @@
 	},
 	"newtab_light_collapsed_message_text": {
 		"message": "Double click to show Speed Dial"
-	},
-	"bg_default_dial_nimbus": {
-		"message": "Nimbus Note"
-	},
-	"options_backup_via_eversync_suggestion": {
-		"message": "<b>Важно!</b> Не забудьте сделать бэкап ваших дилов, чтобы восстановить их в любой момент!"
-	},
-	"options_backup_via_eversync_suggestion_button": {
-		"message": "Сделать Бэкап"
 	},
 	"newtab_search_on_amazon": {
 		"message": "Искать на Amazon"
@@ -1599,9 +1497,6 @@
 	},
 	"bg_default_dial_groupon": {
 		"message": "Groupon"
-	},
-	"options_start_donate": {
-		"message": "Пожертвовать"
 	},
 	"newtab_search_on_billiger": {
 		"message": "Search on Billiger"
@@ -1678,17 +1573,8 @@
 	"options_main_button_action_add_site_to_sd": {
 		"message": "Добавлять текущий открытый сайт в FVD Speed Dial"
 	},
-	"newtab_bottom_text_terms_of_use": {
-		"message": "Условия использования"
-	},
-	"newtab_bottom_text_privacy_policy": {
-		"message": "Политика приватности"
-	},
 	"options_release_notes": {
 		"message": "История изменений"
-	},
-	"options_release_notes_url": {
-		"message": "https://everhelper.pro/release-notes-ru.php"
 	},
 	"booking_widget_quick_search": {
 		"message": "Поиск"

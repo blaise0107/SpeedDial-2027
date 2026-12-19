@@ -310,16 +310,16 @@
 	-webkit-transition-property: opacity;
 }
 
-#exportDialogEverSyncMessage {
+#dialogImportExportContainer[type='import'] #importExportTextAreaContainer {
+	display: block;
+}
+
+#dialogImportExportContainer:not([type='export']) #importExportPreviewsBlock {
 	display: none;
 }
 
-#dialogImportExportContainer[type='export'] #exportDialogEverSyncMessage {
-	display: block;
-}
-
-#dialogImportExportContainer[type='import'] #importExportTextAreaContainer {
-	display: block;
+#importExportPreviewsBlock label {
+	cursor: pointer;
 }
 
 #dialogImportExportContainer[type='importing'] #importExportTextAreaContainer {
@@ -626,18 +626,6 @@
 #addDialogPickImages .showMoreContainer button {
 	margin: 10px;
 	width: 151px;
-}
-
-.sdAdPopup .bold {
-	font-size: 15px;
-}
-
-.sdAdPopup div.desc {
-	font-size: 15px;
-}
-
-.sdAdPopup .migrateDontShowMessage {
-	color: #111;
 }
 
 #dialogPicUserPics .additionalHelpMessage {

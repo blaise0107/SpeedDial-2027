@@ -30,7 +30,6 @@ SpeedDialMisc.prototype = {
 	allRefreshesSettings: ['speedDial', 'mostVisited', 'recentlyClosed'],
 	partPrefs: {},
 
-	_showRateMessageAfterDaysCount: 1,
 
 	refreshSearchPanel: function () {
 		const { fvdSpeedDial } = this;
@@ -88,7 +87,7 @@ SpeedDialMisc.prototype = {
 
 	init: function () {
 		const { fvdSpeedDial } = this;
-		const { SpeedDial, Dialogs, PowerOffClient, Apps } = fvdSpeedDial;
+		const { SpeedDial, Dialogs } = fvdSpeedDial;
 		const that = this;
 
 		this.refreshSearchPanel();
@@ -175,28 +174,6 @@ SpeedDialMisc.prototype = {
 				that._setupIconsMenu();
 			}
 		}, 100);
-
-		// check need display rate message
-		if (!_b(fvdSpeedDial.Prefs.get('sd.dont_display_rate_message')) && !Config.HIDE_RATE_MESSAGE) {
-			setTimeout(function () {
-				const installTime = fvdSpeedDial.Prefs.get('sd.install_time');
-
-				if (installTime !== null) {
-					const now = new Date().getTime();
-					const days = Math.floor((now - installTime) / (1000 * 3600 * 24));
-
-					if (days >= that._showRateMessageAfterDaysCount) {
-						that.showOptions('rateMessage', document.getElementById('searchBar'), null, null, true);
-					}
-				}
-			}, 5000);
-		}
-
-		if (_b(fvdSpeedDial.Prefs.get('display_themes_message'))) {
-			setTimeout(function () {
-				//that.showOptions( "themesInstallMessage", document.getElementById( "searchBar" ), null,  null, true );
-			}, 8000);
-		}
 
 		// set listeners
 
@@ -385,39 +362,6 @@ SpeedDialMisc.prototype = {
 				false
 			);
 
-		if (document.getElementById('rateMessage')) {
-			const items = document.getElementById('rateMessage').getElementsByClassName('click');
-
-			for (let i = 0; i !== items.length; i++) {
-				items[i].addEventListener('click', () => {
-					this.openChromeStorePage();
-				});
-			}
-		}
-
-		document.getElementById('sdCBDontDisplayMigrateMessage')
-			&& document.getElementById('sdCBDontDisplayMigrateMessage').addEventListener(
-				'click',
-				() => {
-					this.setRateMessageNotDisplayState(
-						document.getElementById('sdCBDontDisplayMigrateMessage').checked
-					);
-				},
-				false
-			);
-
-		document.getElementById('sdDontDisplayThemesMessage')
-			&& document.getElementById('sdDontDisplayThemesMessage').addEventListener(
-				'click',
-				function () {
-					fvdSpeedDial.Prefs.set(
-						'display_themes_message',
-						!document.getElementById('sdDontDisplayThemesMessage').checked
-					);
-				},
-				false
-			);
-
 		document.getElementById('searchBar')
 			&& document.getElementById('searchBar').addEventListener(
 				'dblclick',
@@ -469,10 +413,6 @@ SpeedDialMisc.prototype = {
 			&& document.getElementById('speedDialExpand').addEventListener(
 				'click',
 				function () {
-					if (PowerOffClient.isHidden()) {
-						return;
-					}
-
 					fvdSpeedDial.Prefs.toggle('sd.speeddial_expanded');
 				},
 				false
@@ -482,10 +422,6 @@ SpeedDialMisc.prototype = {
 			&& document.getElementById('speedDialHide').addEventListener(
 				'click',
 				function () {
-					if (PowerOffClient.isHidden()) {
-						return;
-					}
-
 					fvdSpeedDial.Prefs.toggle('sd.speeddial_expanded');
 				},
 				false
@@ -513,10 +449,6 @@ SpeedDialMisc.prototype = {
 			&& document.getElementById('mostVisitedExpand').addEventListener(
 				'click',
 				function () {
-					if (PowerOffClient.isHidden()) {
-						return;
-					}
-
 					fvdSpeedDial.Prefs.toggle('sd.mostvisited_expanded');
 				},
 				false
@@ -526,10 +458,6 @@ SpeedDialMisc.prototype = {
 			&& document.getElementById('mostVisitedHide').addEventListener(
 				'click',
 				function () {
-					if (PowerOffClient.isHidden()) {
-						return;
-					}
-
 					fvdSpeedDial.Prefs.toggle('sd.mostvisited_expanded');
 				},
 				false
@@ -561,10 +489,6 @@ SpeedDialMisc.prototype = {
 			&& document.getElementById('recentlyClosedExpand').addEventListener(
 				'click',
 				function () {
-					if (PowerOffClient.isHidden()) {
-						return;
-					}
-
 					fvdSpeedDial.Prefs.toggle('sd.recentlyclosed_expanded');
 				},
 				false
@@ -574,10 +498,6 @@ SpeedDialMisc.prototype = {
 			&& document.getElementById('recentlyClosedHide').addEventListener(
 				'click',
 				function () {
-					if (PowerOffClient.isHidden()) {
-						return;
-					}
-
 					fvdSpeedDial.Prefs.toggle('sd.recentlyclosed_expanded');
 				},
 				false
@@ -644,6 +564,8 @@ SpeedDialMisc.prototype = {
 				'click',
 				() => {
 					this.toggleMenu();
+					// обновляем вид сразу, не полагаясь только на сообщение об изменении настройки
+					this.refreshMenu();
 				},
 				false
 			);
@@ -756,15 +678,6 @@ SpeedDialMisc.prototype = {
 				false
 			);
 
-		document.getElementById('appsPanelOpenButton')
-			&& document.getElementById('appsPanelOpenButton').addEventListener(
-				'click',
-				function (event) {
-					Apps.toggle();
-				},
-				false
-			);
-
 		this.refreshSyncButtonState();
 
 		console.info('Shortcut', Shortcut);
@@ -813,16 +726,6 @@ SpeedDialMisc.prototype = {
 				form.removeAttribute('hidden');
 			}
 		}
-	},
-
-	openChromeStorePage: function () {
-		window.open(Config.STORE_URL);
-	},
-
-	setRateMessageNotDisplayState: function (state) {
-		const { fvdSpeedDial } = this;
-
-		fvdSpeedDial.Prefs.set('sd.dont_display_rate_message', state);
 	},
 
 	setExpandedState: function () {},

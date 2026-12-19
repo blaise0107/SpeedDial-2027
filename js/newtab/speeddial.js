@@ -676,9 +676,6 @@ SpeedDialModule.prototype = {
 		});
 
 		if (_b(fvdSpeedDial.Prefs.get('sd.first_dial_page_open'))) {
-			setTimeout(function () {
-				//fvdSpeedDial.Apps.display();
-			}, 0);
 			fvdSpeedDial.Prefs.set('sd.first_dial_page_open', false);
 		}
 

@@ -178,15 +178,6 @@
 	"newtab_do_not_display_migrate": {
 		"message": "Don't show it again."
 	},
-	"newtab_rate_fvd_speed_dial": {
-		"message": "FVD Speed Dial"
-	},
-	"newtab_rate_text": {
-		"message": "Please write your review and give us a rating."
-	},
-	"newtab_rate_appreciate": {
-		"message": "We appreciate your help"
-	},
 	"newtab_expand_all": {
 		"message": "Expand All"
 	},
@@ -385,15 +376,6 @@
 	"newtab_widgets_panel_not_found": {
 		"message": "Click + button to add some widgets!"
 	},
-	"newtab_themes_message_head": {
-		"message": "Wow. Themes available!"
-	},
-	"newtab_themes_message_text": {
-		"message": "Install themes for FVD Speed Dial"
-	},
-	"newtab_themes_message_install": {
-		"message": "Get Themes!"
-	},
 	"newtab_quicksitemap_text": {
 		"message": "Enhance website navigation!"
 	},
@@ -475,12 +457,6 @@
 	"newtab_introduction_opera_how_to_newtab_step2": {
 		"message": "2) Enter the URL in form"
 	},
-	"newtab_bottom_text_terms_of_use": {
-		"message": "Terms of Use"
-	},
-	"newtab_bottom_text_privacy_policy": {
-		"message": "Privacy Policy"
-	},
 	"bg_default_group_name": {
 		"message": "Default"
 	},
@@ -495,15 +471,6 @@
 	},
 	"bg_default_dial_twitter": {
 		"message": "Twitter"
-	},
-	"bg_default_dial_fvdsyncchrome": {
-		"message": "EverSync"
-	},
-	"bg_default_dial_fvdsdff": {
-		"message": "FVD SpeedDial for FireFox"
-	},
-	"bg_default_dial_nimbus": {
-		"message": "Nimbus Note"
 	},
 	"bg_default_dial_half_com": {
 		"message": "Half.com"
@@ -526,12 +493,6 @@
 	"bg_default_dial_billiger": {
 		"message": "Billiger"
 	},
-	"bg_write_review_dial_chromedownloader": {
-		"message": "FVD Video Downloader"
-	},
-	"bg_default_dial_betterchrome": {
-		"message": "BetterChrome"
-	},
 	"bg_default_dial_amazon": {
 		"message": "Amazon"
 	},
@@ -543,15 +504,6 @@
 	},
 	"bg_dialog_loading": {
 		"message": "Loading..."
-	},
-	"bg_dialog_import_export_eversync_1": {
-		"message": "This type of backup won't save your custom images!!!"
-	},
-	"bg_dialog_import_export_eversync_2": {
-		"message": "If you need full backup, use our online backup extension:"
-	},
-	"bg_dialog_import_export_eversync_clickhere": {
-		"message": "Click here to install extension..."
 	},
 	"bg_dialog_adddial_title": {
 		"message": "Title"
@@ -699,9 +651,6 @@
 	},
 	"options_title": {
 		"message": "FVD SpeedDial Options"
-	},
-	"options_enable_surfcanyon": {
-		"message": "Enable search refinements"
 	},
 	"options_global_options": {
 		"message": "Global Options"
@@ -955,63 +904,6 @@
 	"options_show_in_context_menu": {
 		"message": "Show in context menu ( Right Click )"
 	},
-	"options_donate_message": {
-		"message": "Thank you for your interest in donating! Your donation will help ensure that we can continue to make great software, and keep as much of it free as possible. How’s it free if we’re asking you to donate? That’s the great part—if you can’t afford it or you’re not sure it’s worth it, you’re welcome to keep using our software free of charge. \n\nBuilding, improving and extending our FVD Speed dial Addon do cost a lot of money.\n\nWe truly hope that satisfied users or users who like our initiative are willing to donate some money (of they can afford it) enabling us to reach as many people as possible in the entire world.\n\nReceived donations will NOT be used to pay salaries or any indirect costs that is not directly related to keeping the service on the Internet."
-	},
-	"options_sync_need_install": {
-		"message": "In order to use Sync you need to install EverSync extension"
-	},
-	"options_sync_need_install_desc": {
-		"message": "To you synchronization you need to install additional addon - EverSync extension:"
-	},
-	"options_sync_need_install_fvd_speeddial": {
-		"message": "FVD SpeedDial:"
-	},
-	"options_sync_need_install_fvd_sync": {
-		"message": "Sync Bookmarks:"
-	},
-	"options_sync_need_install_ability_6": {
-		"message": "Sync your Firefox, Chrome, Opera, Mobile Phones Bookmarks"
-	},
-	"options_sync_need_install_ability_7": {
-		"message": "Sync your Folders."
-	},
-	"options_sync_need_install_everhelper": {
-		"message": "Your EverHelper client area:"
-	},
-	"options_sync_need_install_ability_8": {
-		"message": "Copy Bookmarks to FVD Speed Dial and From Speed Dial to Bookmarks"
-	},
-	"options_sync_need_install_ability_9": {
-		"message": "Trash / Favorites / Private / Archive / Advanced Search and more additional features."
-	},
-	"options_sync_need_install_ability_10": {
-		"message": "Manage Bookmarks and Speed Dial"
-	},
-	"options_sync_need_install_ability_11": {
-		"message": "Server auto backups and restore."
-	},
-	"options_sync_need_install_ability_1": {
-		"message": "Sync your dials"
-	},
-	"options_sync_need_install_ability_2": {
-		"message": "Sync your Groups"
-	},
-	"options_sync_need_install_ability_3": {
-		"message": "Sync your Custom Images."
-	},
-	"options_sync_need_install_ability_4": {
-		"message": "Use it between Firefox, Chrome, Opera, Mobile Phones, Different PCs."
-	},
-	"options_sync_need_install_ability_5": {
-		"message": "More features are coming (Sync Bookmarks, History, Notes)."
-	},
-	"options_sync_need_install_ability_5_1": {
-		"message": "Backup all settigns and customizations."
-	},
-	"options_sync_link": {
-		"message": "Install from Chrome Webstore"
-	},
 	"options_sync_link_opera": {
 		"message": "Install from Opera Webstore"
 	},
@@ -1249,15 +1141,6 @@
 	"options_success_reset_clicks_text": {
 		"message": "Clicks resetted successfully!"
 	},
-	"options_backup_via_eversync_suggestion": {
-		"message": "<b>Important!</b> Don't forget to Backup your dials and custom images to restore them any time."
-	},
-	"options_backup_via_eversync_suggestion_button": {
-		"message": "Backup Dials"
-	},
-	"options_start_donate": {
-		"message": "Donate"
-	},
 	"options_quick_preview": {
 		"message": "Quick Preview Widget"
 	},
@@ -1281,9 +1164,6 @@
 	},
 	"options_release_notes": {
 		"message": "Release Notes"
-	},
-	"options_release_notes_url": {
-		"message": "https://everhelper.pro/release-notes-en.php"
 	},
 	"options_preload_search_items": {
 		"message": "Pre-load related search results"
@@ -1407,6 +1287,15 @@
 	},
 	"dlg_button_copy_to_clipboard": {
 		"message": "Copy to Clipboard"
+	},
+	"dlg_button_save_to_file": {
+		"message": "Save to file"
+	},
+	"dlg_export_include_previews": {
+		"message": "Include previews in the file (larger file)"
+	},
+	"dlg_button_load_from_file": {
+		"message": "Load from file"
 	},
 	"dlg_button_import": {
 		"message": "Import"
@@ -1677,12 +1566,6 @@
 	},
 	"cm_mostvisited_cell_block": {
 		"message": "Block"
-	},
-	"cm_apps_open": {
-		"message": "Open"
-	},
-	"cm_apps_remove": {
-		"message": "Remove"
 	},
 	"cm_main_title": {
 		"message": "FVD Speed Dial"

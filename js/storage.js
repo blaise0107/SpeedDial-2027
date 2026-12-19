@@ -4382,8 +4382,9 @@ function dbWhereTest(exp, val, line) {
 		(less && // "<"
 			(!exist || intLine >= intVal) &&
 			(!equal || !exist || intLine !== intVal)) ||
-		(like && // "~ LIKE"
-			(!exist || String(line[wClean]).indexOf(val) === -1)) ||
+		(like && // "~ LIKE" (без учёта регистра)
+			(!exist ||
+				String(line[wClean]).toLowerCase().indexOf(String(val).toLowerCase()) === -1)) ||
 		(wClean === exp && // "=="
 			(!exist || line[wClean] != val))
 	) {

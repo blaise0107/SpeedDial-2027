@@ -8,8 +8,6 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 import Broadcaster from './js/_external/broadcaster.js';
-import collectAndSendReport from './js/crashreport.js';
-import { sendEvent } from './js/bg/analytics.js';
 import SyncStub from './js/sync/tab.js';
 import UserInfoSync from './js/sync/user.js';
 import HiddenCaptureQueueModule from './js/capture/hiddencapturequeue.js';
@@ -24,7 +22,6 @@ import Config from './js/config.js';
 import { EventType } from './js/types.js';
 import UpdateDials from './js/bg/updatedialsModule.js';
 import { default as FvdSpeedDialModule } from './js/speedDialCore.js';
-import Analytics from './js/bg/google-analytics.js';
 import FileSystemSD from './js/storage/filesystem.js';
 class Worker {
     constructor() {
@@ -36,9 +33,7 @@ class Worker {
             this.init();
         });
         chrome.runtime.onStartup.addListener(() => {
-            this.init().then(() => {
-                this.refetchDials();
-            });
+            this.init();
         });
     }
     init() {
@@ -53,7 +48,6 @@ class Worker {
             this.externalListener();
             this.onInstalledListener();
             this.contextMenu();
-            yield this.setUninstallURL();
             fvdSpeedDial.localStorage.setItem('just-opened', 1);
             try {
                 globalThis.fvdSpeedDial = fvdSpeedDial;
@@ -66,17 +60,6 @@ class Worker {
             }
             this.browserAction();
         });
-    }
-    refetchDials() {
-        const { localStorage, UpdateDialsModule, Prefs } = this.fvdSpeedDial;
-        const lastRequestDate = localStorage.getItem('last-refetch');
-        const currentDate = new Date();
-        if (Prefs.get('sd.enable_update_recommended') === 'enabled') {
-            if (!lastRequestDate || isDifferentDay(new Date(lastRequestDate), currentDate)) {
-                UpdateDialsModule.update();
-                localStorage.setItem('last-refetch', currentDate.toString());
-            }
-        }
     }
     contextMenu() {
         const { fvdSpeedDial } = this;
@@ -154,10 +137,7 @@ class Worker {
         const { ThumbManager } = SpeedDial;
         let isFirstInstall = false;
         Broadcaster.onMessage.addListener(function (message, sender, sendResponse) {
-            if (message.action === 'web:pp-donate-success') {
-                fvdSpeedDial.localStorage.setItem('paypal-donate-state', JSON.stringify({ date: new Date().getTime() }));
-            }
-            else if (message.action === 'storage:connected') {
+            if (message.action === 'storage:connected') {
                 const currentV = chrome.runtime.getManifest().version;
                 const lastV = fvdSpeedDial.localStorage.getItem('__v2vmigrations_last_ver');
                 if (lastV !== currentV) {
@@ -184,17 +164,11 @@ class Worker {
             else if (message && message.action === 'databaseBackup:getState') {
                 sendResponse(Backup.isRestoring ? 'restoring' : 'normal');
             }
-            else if (message.action === 'crash') {
-                collectAndSendReport(message);
-            }
             else if (message.action === 'previousSession:get') {
                 getPreviousSession(message.sessionId, false);
             }
             else if (message.action === 'previousSession:restore') {
                 getPreviousSession(message.sessionId, true);
-            }
-            else if (message.action === 'first-install') {
-                sendEvent('install');
             }
             else if (message.action === 'sdtab:open') {
                 // Пустой setTimeout был заглушкой аналитики; отправитель ждал
@@ -291,11 +265,9 @@ else if (message.action === 'hiddencapture:queue') {
             if (onInstalledDetails.reason === 'install') {
                 localStorage.setItem('installVersion', chrome.runtime.getManifest().version);
                 localStorage.setItem('prefs.sd.install_time', new Date().getTime());
-                Analytics.fireInstallEvent();
             }
             else if (onInstalledDetails.reason === 'update') {
                 Utils.releaseNotes(fvdSpeedDial, true);
-                Analytics.fireUpdateEvent();
             }
         }
     }
@@ -390,36 +362,5 @@ else if (message.action === 'hiddencapture:queue') {
             ]);
         }
     }
-    setUninstallURL() {
-        return __awaiter(this, void 0, void 0, function* () {
-            const { fvdSpeedDial: { Prefs, localStorage }, } = this;
-            if (chrome.runtime.hasOwnProperty('setUninstallURL')) {
-                const clientId = yield (Analytics === null || Analytics === void 0 ? void 0 : Analytics.getOrCreateClientId());
-                const uninstallURL = Config.UNINSTALL_URL +
-                    '?client=sd_chrome' +
-                    '&version=' +
-                    chrome.runtime.getManifest().version +
-                    '&version_install=' +
-                    localStorage.getItem('installVersion') +
-                    '&start=' +
-                    localStorage.getItem('prefs.sd.install_time') +
-                    '&end=' +
-                    Date.now() +
-                    '&provider=' +
-                    encodeURIComponent(Prefs.get('sd.search_provider') || 'fvd') +
-                    '&user_id=' +
-                    clientId;
-                chrome.runtime.setUninstallURL(uninstallURL);
-            }
-            else {
-                console.info('set uninstall url is not available');
-            }
-        });
-    }
-}
-function isDifferentDay(date1, date2) {
-    return (date1.getFullYear() !== date2.getFullYear() ||
-        date1.getMonth() !== date2.getMonth() ||
-        date1.getDate() !== date2.getDate());
 }
 new Worker();

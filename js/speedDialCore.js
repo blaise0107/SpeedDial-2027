@@ -32,9 +32,7 @@ class FvdSpeedDialModule {
         });
     }
     id(cb) {
-        chrome.management.getSelf((app) => {
-            cb(app.id);
-        });
+        cb(chrome.runtime.id);
     }
 }
 export default FvdSpeedDialModule;

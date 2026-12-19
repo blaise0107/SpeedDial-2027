@@ -32,7 +32,6 @@ import Templates from '../templates.js';
 import DialogsModule from '../dialogs.js';
 import HiddenCaptureQueueModule from '../capture/hiddencapturequeue.js';
 import ThumbMakerModule from '../thumbmaker/tab.js';
-import BottomTextModule from './mods/bottom-text.js';
 import DialSearchModule from './mods/dial-search.js';
 import { Utils } from '../utils.js';
 import { FileSystemSD } from '../storage/filesystem.js';
@@ -63,7 +62,6 @@ class NewtabModule {
             fvdSpeedDial.Dialogs = new DialogsModule(fvdSpeedDial);
             fvdSpeedDial.HiddenCaptureQueue = new HiddenCaptureQueueModule(fvdSpeedDial);
             fvdSpeedDial.ThumbMaker = new ThumbMakerModule(fvdSpeedDial);
-            fvdSpeedDial.BottomText = new BottomTextModule(fvdSpeedDial);
             fvdSpeedDial.DialSearch = new DialSearchModule(fvdSpeedDial);
             fvdSpeedDial.Introduction = new IntroductionModule(fvdSpeedDial);
             fvdSpeedDial.Utils = Utils;

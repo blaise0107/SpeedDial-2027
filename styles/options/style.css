@@ -98,14 +98,6 @@ label.bold {
 	background-position: -766px 0px;
 }
 
-.buttonBig.sdGetSatisfaction {
-	background-position: -543px 0px;
-}
-
-.buttonBig.sdDonate {
-	background-position: -691px 0px;
-}
-
 .buttonBig.sdWidgets {
 	background-position: -803px 0px;
 }
@@ -584,37 +576,6 @@ option.lastUsedGroup {
 
 /* suggestions */
 
-#getSatisfactionSuggestSelect {
-	position: absolute;
-
-	background-clip: padding-box;
-
-	border: 5px solid rgba(0, 0, 0, 0.4);
-	border-radius: 5px;
-
-	-webkit-transition: opacity 200ms;
-	opacity: 0;
-	left: -1000px;
-	z-index: 100;
-}
-
-#getSatisfactionSuggestSelect[active='1'] {
-	opacity: 1;
-}
-
-#getSatisfactionSuggestSelect a {
-	display: block;
-	padding: 5px;
-	color: #000;
-	text-shadow: 1px 1px 0px #fff;
-	background-color: #eee;
-	text-decoration: none;
-}
-
-#getSatisfactionSuggestSelect a:hover {
-	background-color: #fff;
-}
-
 /* Donate message */
 
 .donateMessage {
@@ -813,12 +774,6 @@ label.highlight {
 	text-align: center;
 }
 
-.eversync-install-frame {
-	border: none;
-	width: 600px;
-	height: 595px;
-}
-
 .select-theme a {
 	display: inline-block;
 	width: 400px;
@@ -826,107 +781,6 @@ label.highlight {
 
 .spacer {
 	height: 10px;
-}
-
-.backupViaEversyncSuggestion {
-	padding: 5px 10px 5px 10px;
-}
-
-.backupViaEversyncSuggestion {
-	display: block; /* Task #2006 */
-	height: 30px;
-}
-
-.backupViaEversyncSuggestion .backupSuggestionText {
-	color: green;
-	font-weight: bold;
-	float: left;
-	width: 470px;
-}
-
-.backupViaEversyncSuggestion .backupSuggestionText b {
-	color: red;
-}
-
-.backupViaEversyncSuggestion button {
-	float: right;
-}
-
-html[data-sync-active='0'] .backupViaEversyncSuggestion {
-	display: none; /* Task #2006 */
-}
-
-html[data-sync-active='0'] #mainContainer {
-	height: 710px;
-}
-
-/*donate*/
-#donate-container {
-	position: absolute;
-	right: -310px;
-	bottom: 0px;
-	width: 300px;
-	height: 250px;
-
-	opacity: 0;
-	-webkit-transition: 200ms ease opacity;
-}
-
-#donate-container[show='1'] {
-	opacity: 1;
-}
-
-#donate-container iframe {
-	position: absolute;
-	border: none;
-	left: 0;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	height: 100%;
-}
-
-#donate-container .close-donate {
-	width: 13px;
-	height: 13px;
-	background: url(/images/close.png);
-	background-repeat: no-repeat;
-	background-position: center center;
-	background-size: 13px 13px;
-	position: absolute;
-	top: -10px;
-	right: 10px;
-	cursor: pointer;
-}
-
-#startDonateButton {
-	display: none;
-	position: absolute;
-	bottom: 5px;
-	right: 10px;
-}
-
-#startDonateButton[show='1'] {
-	/*display: block; Task #1391*/
-}
-
-#buttonStartDonateButton {
-	line-height: 18px;
-}
-
-#buttonStartDonateButton i {
-	background: url(/images/heart.png);
-	width: 24px;
-	height: 24px;
-	background-size: 24px 24px;
-	display: inline-block;
-	float: left;
-	margin-right: 5px;
-	margin-top: -3px;
-}
-
-#buttonStartDonateButton:hover i {
-	animation: 1300ms ease 0s normal none infinite running heartbeat;
 }
 
 @-webkit-keyframes heartbeat {

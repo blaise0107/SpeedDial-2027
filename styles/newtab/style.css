@@ -920,23 +920,6 @@ fieldset.centered {
 	text-align: center;
 }
 
-#make_homepage {
-	background: url(/images/newtab/mgyhp_sm.png);
-	background-repeat: no-repeat;
-
-	padding-left: 19px;
-
-	cursor: pointer;
-}
-
-#make_homepage:hover {
-	text-shadow: 1px 1px 0 #d5d5d5;
-}
-
-#make_homepage[active='0'] {
-	display: none;
-}
-
 #maxGroupsSpeedDial {
 	width: 40px;
 }
@@ -999,60 +982,8 @@ body[actualDisplayModeType='collapsed'] #changeBackgroundBlock {
 	margin-right: 5px;
 }
 
-.migrateIcon {
-	width: 16px;
-	height: 16px;
-	background: url(/images/newtab/migrate_icons.png);
-	background-repeat: no-repeat;
-
-	position: absolute;
-
-	left: 0px;
-	top: -6px;
-}
-
-.migrateIcon.fastDialSmall {
-}
-
-.migrateIcon.speedDialSmall {
-	background-position: -16px 0px;
-}
-
-.migrateIcon.foxTabSmall {
-	background-position: -32px 0px;
-}
-
-.migrateIcon.superStartSmall {
-	background-position: -48px 0px;
-}
-
 .searchField input:focus {
 	outline: none;
-}
-
-/* Rate message */
-
-#rateMessage .linkedText {
-	cursor: pointer;
-}
-
-#rateMessage .linkedText.bold {
-	font-weight: bold;
-	font-size: 12px;
-}
-
-#rateMessage .linkedText.center {
-	text-align: center;
-}
-
-#rateMessage .stars {
-	background: url(/images/newtab/stars.png);
-	width: 89px;
-	height: 16px;
-	margin: auto;
-	margin-top: 10px;
-	margin-bottom: 10px;
-	cursor: pointer;
 }
 
 #canTurnOfNewTabPopup {
@@ -1260,42 +1191,10 @@ body[scrollingtype='vertical'] #speedDialWrapper {
 	/*overflow-x: hidden;*/
 }
 
-#themeBackgroundAdjustPreview {
-	width: 300px;
-}
-
-#themeBackgroundAdjustPreviewContainer {
-	position: relative;
-}
-
 .squaresLoading {
 	width: 43px;
 	height: 11px;
 	background: url(/images/squares-loader.gif);
-}
-
-#themeBackgroundAdjustPreviewContainer .loading {
-	opacity: 0;
-	-webkit-transition: 200ms ease opacity;
-	background-color: rgba(255, 255, 255, 0.7);
-	position: absolute;
-	left: 0px;
-	top: 0px;
-	right: 0px;
-	bottom: 0px;
-	padding-top: 20%;
-	text-align: center;
-	font-size: 15px;
-	text-shadow: 1px 1px 0px #ccc;
-}
-
-#themeBackgroundAdjustPreviewContainer .loading .squaresLoading {
-	margin: auto;
-	margin-bottom: 10px;
-}
-
-#themeBackgroundAdjustPreviewContainer[loading='1'] .loading {
-	opacity: 1;
 }
 
 .mainPopupMessage .center {
@@ -1323,35 +1222,6 @@ body[scrollingtype='vertical'] #speedDialWrapper {
 
 .mainPopupMessage div.migrateDontShowMessage {
 	margin-top: 10px;
-}
-
-.remoteADContainerOverlay {
-	z-index: 99999999;
-	position: fixed;
-	left: 0px;
-	bottom: 0px;
-	right: 0px;
-	top: 0px;
-}
-
-.remoteADContainer {
-	position: absolute;
-	border: none;
-	border-radius: 0px;
-	background: none;
-	-webkit-transition-duration: 500ms;
-}
-
-.remoteADContainer .bottomButtons {
-	padding: 5px;
-	background: rgba(0, 0, 0, 0.7);
-	color: #fff;
-	border-radius: 2px;
-}
-
-.remoteADContainer .bottomButtons input {
-	float: left;
-	margin-right: 2px;
 }
 
 #premiumforshareOverflay {
@@ -1636,7 +1506,7 @@ body[hidegroupcounter='1'] .groupCount {
 }
 
 .searchLogo {
-	/*cursor: pointer;*/
+	cursor: pointer;
 	width: 32px;
 	height: 32px;
 	display: inline-block;
@@ -1733,4 +1603,16 @@ body[hidegroupcounter='1'] .groupCount {
 }
 #searchList li.provider-bing {
 	background-image: url(/images/provider/bing.png);
+}
+#searchList li.provider-google {
+	background-image: url(/images/provider/google.png);
+}
+#searchList li.provider-duckduckgo {
+	background-image: url(/images/provider/duckduckgo.png);
+}
+#searchList li.provider-youtube {
+	background-image: url(/images/provider/youtube.png);
+}
+#searchList li.provider-reddit {
+	background-image: url(/images/provider/reddit.png);
 }

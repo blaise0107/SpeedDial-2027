@@ -1,1 +1,4 @@
-(empty)
+.git_backup/
+.freebuff/
+tools/translation_cache.json
+*.zip

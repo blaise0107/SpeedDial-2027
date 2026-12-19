@@ -515,27 +515,6 @@ OptionsModule.prototype = {
 		},
 	},
 
-	openGetSatisfactionSuggestions: function () {
-		const button = document.getElementsByClassName("buttonBig sdGetSatisfaction")[0];
-		const offset = Utils.getOffset(button);
-		const menu = document.getElementById("getSatisfactionSuggestSelect");
-
-		menu.setAttribute("active", 1);
-		menu.style.left = offset.left - button.offsetWidth + "px";
-		menu.style.top = offset.top + "px";
-
-		function close() {
-			menu.removeAttribute("active");
-			menu.style.left = "";
-			menu.style.top = "";
-			document.removeEventListener("click", close, false);
-		}
-
-		setTimeout(function () {
-			document.addEventListener("click", close, false);
-		}, 0);
-	},
-
 	rebuildGroupsList: function (callback) {
 		// get groups list
 		this.fvdSpeedDial.StorageSD.groupsList(groups => {

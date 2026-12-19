@@ -17,7 +17,6 @@
   "permissions": [
     "tabs",
     "history",
-    "management",
     "unlimitedStorage",
     "contextMenus",
     "storage",
@@ -27,7 +26,6 @@
     "downloads"
   ],
   "host_permissions": [
-    "*://*/*",
     "<all_urls>"
   ],
   "options_page": "options.html",
@@ -48,8 +46,8 @@
     }
   ],
   "short_name": "New Tab Page",
-  "version": "1.81.8.2",
-  "version_name": "81.8.2 Cleansed (RU)",
+  	"version": "1.81.11",
+  	"version_name": "81.11 Cleansed (RU)",
   "icons": {
     "128": "images/icons/128x128.png",
     "16": "images/icons/16x16.png",

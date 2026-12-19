@@ -382,7 +382,6 @@ DialogsModule.prototype = {
 		}
 	},
 	PicsUserPics: {
-		SDPREVIEW_URL_PREFIX: 'https://everhelper.pro/sdpreviews',
 		currentXHR: [],
 		buildElem: function (preview, callbacks, dlg) {
 			let resultCallback = callbacks.resultCallback;
@@ -500,47 +499,9 @@ DialogsModule.prototype = {
 			});
 			this.currentXHR = [];
 		},
+		// Сервер подборки картинок (everhelper) отключён: локальная заглушка
 		request: function (file, params, callback) {
-			let url = this.SDPREVIEW_URL_PREFIX + '/' + file;
-			const that = this;
-			const queryStr = [];
-			for (const k in params) {
-				queryStr.push(k + '=' + encodeURIComponent(params[k]));
-			}
-			url += '?' + queryStr.join('&');
-			const xhr = new XMLHttpRequest();
-			that.currentXHR.push(xhr);
-			xhr.open('GET', url);
-			xhr.onload = function () {
-				const index = that.currentXHR.indexOf(xhr);
-
-				if (index !== -1) {
-					that.currentXHR.splice(index, 1);
-				}
-
-				try {
-					const response = JSON.parse(xhr.responseText);
-
-					if (response.errorCode) {
-						return callback(new Error('Server returns error ' + response.errorCode));
-					}
-
-					callback(null, response.body);
-				} catch (ex) {
-					console.warn(ex);
-					return callback(new Error('Fail parse server response'));
-				}
-			};
-			xhr.onerror = function () {
-				const index = that.currentXHR.indexOf(xhr);
-
-				if (index !== -1) {
-					that.currentXHR.splice(index, 1);
-				}
-
-				callback(new Error('Fail make request'));
-			};
-			xhr.send(null);
+			callback(new Error('Сервер подборки картинок отключён'));
 		},
 	},
 	pickUserPics: function (params, resultCallback) {
@@ -901,7 +862,7 @@ DialogsModule.prototype = {
 				Utils.copyToClipboard(document.getElementById('importExportTextArea').value);
 				dlg.showActionMessage(_('sah_copied'));
 			};
-			btns['Save to file'] = function () {
+			btns[_('dlg_button_save_to_file')] = function () {
 				try {
 					const text = document.getElementById('importExportTextArea').value;
 					const blob = new Blob([text], { type: 'application/json' });
@@ -936,20 +897,59 @@ DialogsModule.prototype = {
 					Promise.all([DB.table('dials').toArray(), DB.table('mostvisited_extended').toArray()])
 						.then(async ([dialsRows, mvRows]) => {
 							// filesystem:-ссылки на превью читаем через FileSystemSD и кладём в дамп как data:URI
+							// сжимаем превью перед вставкой в файл: 480px, JPEG 0.7 (в разы меньше base64)
+							const shrinkThumb = function (dataUrl) {
+								return new Promise(function (resolve) {
+									try {
+										const img = new Image();
+										img.onload = function () {
+											try {
+												const MAX = 480;
+												let w = img.naturalWidth || img.width;
+												let h = img.naturalHeight || img.height;
+												if (!w || !h) return resolve(dataUrl);
+												const k = Math.min(1, MAX / Math.max(w, h));
+												w = Math.max(1, Math.round(w * k));
+												h = Math.max(1, Math.round(h * k));
+												const canvas = document.createElement('canvas');
+												canvas.width = w;
+												canvas.height = h;
+												canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+												resolve(canvas.toDataURL('image/jpeg', 0.7));
+											} catch (e) {
+												resolve(dataUrl);
+											}
+										};
+										img.onerror = function () {
+											resolve(dataUrl);
+										};
+										img.src = dataUrl;
+									} catch (e) {
+										resolve(dataUrl);
+									}
+								});
+							};
+							const putThumb = function (resolve, v) {
+								if (v && String(v).indexOf('data:') === 0) {
+									shrinkThumb(v).then(resolve);
+									return;
+								}
+								resolve(null);
+							};
 							const readThumb = function (t) {
 								return new Promise((resolve) => {
 									if (!t || typeof t !== 'string') return resolve(null);
-									if (t.indexOf('data:') === 0) return resolve(t);
+									if (t.indexOf('data:') === 0) return putThumb(resolve, t);
 									if (t.includes('/sd_previews') || t.indexOf('filesystem:') === 0) {
 										// MV3: filesystem:// API недоступен — сначала читаем из резервного хранилища (IndexedDB FSRedundancy)
 										FileSystemSD.safeReadAsDataURLbyURL(t, function (err, url) {
 											if (!err && url && String(url).indexOf('data:') === 0) {
-												resolve(url);
+												putThumb(resolve, url);
 												return;
 											}
 											// фолбэк: если FileSystem API доступен — читаем файл напрямую
 											FileSystemSD.readAsDataURLbyURL(t, function (err2, url2) {
-												resolve(!err2 && url2 && String(url2).indexOf('data:') === 0 ? url2 : null);
+												putThumb(resolve, !err2 ? url2 : null);
 											});
 										});
 										return;
@@ -996,7 +996,18 @@ DialogsModule.prototype = {
 						DB.table('groups').toArray(),
 						DB.table('deny').toArray(),
 					]).then(function (res) {
-						callback({ dials: res[0], groups: res[1], deny: res[2] });
+						callback({
+							dials: res[0].map(function (r) {
+								if (r && r.thumb !== undefined) {
+									const copy = Object.assign({}, r);
+									delete copy.thumb;
+									return copy;
+								}
+								return r;
+							}),
+							groups: res[1],
+							deny: res[2],
+						});
 					}).catch(function (e) {
 						console.warn('dumpTablesFast failed, fallback to StorageSD.dump', e);
 						StorageSD.dump(callback);
@@ -1009,14 +1020,16 @@ DialogsModule.prototype = {
 			btns[_('dlg_button_close')] = function () {
 				dlg.close();
 			};
-			let dlg = new Dialog({
-				width: 400,
-				title: that._title('export'),
-				content: Templates.getHTML('prototype_dialogExport'),
-				buttons: btns,
-				onShow: function () {
-					document.getElementById('dialogImportExportContainer').setAttribute('type', 'export');
-					Utils.Async.chain([
+			// дамп строится при открытии диалога и заново при смене флага превью;
+			// token отбрасывает устаревший результат, если запусков было несколько
+			let exportToken = 0;
+			const buildExportText = function () {
+				const token = ++exportToken;
+				const ta = document.getElementById('importExportTextArea');
+				if (ta) {
+					ta.value = '';
+				}
+				Utils.Async.chain([
 						function (callback, dataObject) {
 							dumpTablesFast(function (data) {
 								dataObject.db = data;
@@ -1030,6 +1043,15 @@ DialogsModule.prototype = {
 							});
 						},
 						function (callback, dataObject) {
+							const includePreviews = document.getElementById('importExportIncludePreviews');
+							if (!includePreviews || !includePreviews.checked) {
+								// по умолчанию без превью — файл остаётся маленьким
+								dataObject.version = EXPORT_VERSION;
+								dataObject.previews = {};
+								dataObject.mostvisited = {};
+								callback();
+								return;
+							}
 							collectPreviews(function (pv) {
 								dataObject.version = EXPORT_VERSION;
 								dataObject.previews = pv.previews || {};
@@ -1038,15 +1060,34 @@ DialogsModule.prototype = {
 							});
 						},
 						function (callback, dataObject) {
-							document.getElementById('importExportTextArea').value = JSON.stringify(dataObject);
+							if (token !== exportToken) {
+								return;
+							}
+							const textArea = document.getElementById('importExportTextArea');
+							if (textArea) {
+								textArea.value = JSON.stringify(dataObject);
+							}
 						},
 					]);
+			};
+			let dlg = new Dialog({
+				width: 400,
+				title: that._title('export'),
+				content: Templates.getHTML('prototype_dialogExport'),
+				buttons: btns,
+				onShow: function () {
+					document.getElementById('dialogImportExportContainer').setAttribute('type', 'export');
+					const chk = document.getElementById('importExportIncludePreviews');
+					if (chk) {
+						chk.addEventListener('change', buildExportText);
+					}
+					buildExportText();
 				},
 			});
 		} else if (params.type === 'import') {
 			const btns = {};
 			let importInProcess = false;
-			btns['Load from file'] = function () {
+			btns[_('dlg_button_load_from_file')] = function () {
 				try {
 					const inp = document.createElement('input');
 					inp.type = 'file';
@@ -2153,29 +2194,18 @@ DialogsModule.prototype = {
 		});
 	},
 	AddGroup: {
+		// Синхронизации через EverSync больше нет: галочка всегда сбрасывается
 		clickSync: function () {
 			Sync.syncAddonExists(function (exists) {
 				if (!exists) {
 					const cb = document.getElementById('addGroup_sync');
-					cb.checked = !cb.checked;
-					new Dialogs().installFVDSync();
+
+					if (cb) {
+						cb.checked = !cb.checked;
+					}
 				}
 			});
 		},
-	},
-	installFVDSync: function () {
-		let dlg;
-		const btns = {};
-		btns[_('dlg_button_close')] = function () {
-			dlg.close();
-		};
-		dlg = new Dialog({
-			width: 400,
-			title: this._title('install_fvd_sync'),
-			content: Templates.getHTML('prototype_dialogInstallSync'),
-			buttons: btns,
-			enterOnButton: _('dlg_button_close'),
-		});
 	},
 	addDial: function (dialData, type, forceAdd, _callback) {
 		const {

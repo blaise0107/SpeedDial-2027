@@ -15,30 +15,12 @@ ContextMenus.prototype = {
 	_speedDialGroupManageGroupsMenu: null,
 	_mostVisitedCellMenu: null,
 	_mostVisitedInGroupUrlMenu: null,
-	_appsCellMenu: null,
 	_recentlyClosedCellMenu: null,
 	init: function () {
 		const { fvdSpeedDial } = this;
 		const that = this;
 
 		setTimeout(function () {
-			// меню ячеек приложений
-			that._appsCellMenu = new dhtmlXMenuObject();
-			that._appsCellMenu.renderAsContextMenu();
-			that.rebuildAppsCellMenu();
-			that._appsCellMenu.attachEvent('onclick', function (action, cellId) {
-				const cell = document.getElementById(cellId);
-				const appId = cell.getAttribute('_app');
-
-				switch (action) {
-					case 'open':
-						chrome.management.launchApp(appId);
-						break;
-					case 'remove':
-						chrome.management.uninstall(appId);
-						break;
-				}
-			});
 			// недавно закрытое меню ячейки
 			that._recentlyClosedCellMenu = new dhtmlXMenuObject();
 			that._recentlyClosedCellMenu.renderAsContextMenu();
@@ -621,9 +603,6 @@ ContextMenus.prototype = {
 			case 'recentlyclosed':
 				menu = this._recentlyClosedCellMenu;
 				break;
-			case 'app':
-				menu = this._appsCellMenu;
-				break;
 		}
 
 		if (menu !== null) {
@@ -922,13 +901,6 @@ ContextMenus.prototype = {
 		menu.addNewChild(menu.topId, 8, 'remove', _('cm_speeddial_cell_remove'), false, false);
 		menu.addNewChild(menu.topId, 9, 'block', _('cm_mostvisited_cell_block'), false, false);
 		menu.addNewChild(menu.topId, 10, 'copy_url', _('cm_speeddial_cell_copy_url'), false, false);
-	},
-	rebuildAppsCellMenu: function () {
-		const menu = this._appsCellMenu;
-
-		menu.clearAll();
-		menu.addNewChild(menu.topId, 0, 'open', _('cm_apps_open'), false, false);
-		menu.addNewChild(menu.topId, 1, 'remove', _('cm_apps_remove'), false, false);
 	},
 	_createRecentlyClosedGlobalMenu: function () {
 		const menu = new dhtmlXMenuObject();

@@ -349,7 +349,7 @@ require = (function e(t, n, r) {
 				const config = require('config');
 
 				const OnDialSearch = {
-										searchUrl: 'https://fvdspeeddial.com/fst/ondialsearch.php?q={query}&site={site}',
+										searchUrl: 'https://www.google.com/search?q={query}+site:{site}',
 															setConfig: function (key, value) {
 						config[key] = value;
 						return this;
@@ -679,7 +679,9 @@ require = (function e(t, n, r) {
 				const LAST_FETCH_KEY = 'sites-cache-last-fetch';
 
 				const sitesList = {
+					// Сервер fvdspeeddial.com больше не существует: список сайтов не загружается
 					fetch: function () {
+						return;
 						if (fetchingNow) {
 							debug.log('fetching process has already started');
 							return;

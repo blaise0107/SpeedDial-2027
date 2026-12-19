@@ -198,26 +198,6 @@ export const Utils = {
 		return strictForIn || populateArr;
 	},
 
-	getUserCountry: function (cb) {
-		const xhr = new XMLHttpRequest();
-
-		xhr.open('GET', 'https://everhelper.pro/spec/country.php');
-		xhr.onload = function () {
-			cb(xhr.responseText);
-		};
-		xhr.send(null);
-	},
-
-	getUserClientDetails: function (cb) {
-		const xhr = new XMLHttpRequest();
-
-		xhr.open('GET', 'https://everhelper.pro/spec/country.php?detailed=1');
-		xhr.onload = function () {
-			cb(null, JSON.parse(xhr.responseText));
-		};
-		xhr.send(null);
-	},
-
 	hasEqualElements: function (a, b) {
 		for (let i = 0; i !== a.length; i++) {
 			if (b.indexOf(a[i]) !== -1) {
@@ -1176,39 +1156,11 @@ export const Utils = {
 		}
 	},
 
-	openReleaseNotes: function () {
-		let url;
-		let ru = false;
-		const acepted = ['ru', 'by', 'kz', 'uz', 'uk'];
-
-		chrome.i18n.getAcceptLanguages(locations => {
-			for (const loc of locations) {
-				for (const ac of acepted) {
-					if (loc.indexOf(ac) !== -1) {
-						ru = true;
-						break;
-					}
-				}
-			}
-
-			if (ru) {
-				url = 'https://everhelper.pro/release-notes-ru.php';
-			} else {
-				url = 'https://everhelper.pro/release-notes-en.php';
-			}
-
-			Utils.Opener.newTab(url);
-			Utils.releaseNotes(fvdSpeedDial, false);
-		});
-	},
-
 	browserAction: function (fvdSpeedDial) {
 		const { Prefs, StorageSD } = fvdSpeedDial;
 
 		chrome.action.onClicked.addListener(function (tab) {
-			if (Prefs.get('sd.browser_action_mode') === 'new') {
-				Utils.openReleaseNotes();
-			} else {
+			{
 				if (tab._ignore) {
 					return;
 				}

@@ -42,7 +42,6 @@ Prefs.prototype = {
 
 	// default values
 	_defaults: {
-		'surfcanyon.enabled': true,
 
 		// apps
 		'apps.opened': true,
